@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГеоКарьер - Платформа для маркшейдеров</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+       
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+       
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+       
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+       
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+       
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+       
+        .logo-icon {
+            font-size: 2rem;
+        }
+       
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+       
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+       
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+       
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+       
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+       
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+       
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+       
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+       
+        .btn-primary:hover {
+            background-color: #c0392b;
+        }
+       
+        .btn-outline:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+       
+        .hero {
+            background: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+       
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+       
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+       
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+       
+        .search-bar {
+            max-width: 600px;
+            margin: 2rem auto;
+            display: flex;
+        }
+       
+        .search-bar input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+       
+        .search-bar button {
+            padding: 12px 20px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+       
+        section {
+            padding: 3rem 0;
+        }
+       
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+       
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+       
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+       
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+       
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+       
+        .category-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+       
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+       
+        .item-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+       
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
+       
+        .item-image {
+            height: 180px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+       
+        .item-content {
+            padding: 1.5rem;
+        }
+       
+        .item-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+       
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+       
+        .price {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+       
+        form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+       
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+       
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+       
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+       
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+       
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+       
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+       
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+       
+        .footer-section ul {
+            list-style: none;
+        }
+       
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+       
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+       
+        .footer-section a:hover {
+            color: white;
+        }
+       
+        .copyright {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+       
+        .hidden {
+            display: none;
+        }
+       
+        .active-section {
+            display: block;
+        }
+       
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+       
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--primary);
+        }
+       
+        .tab-btn.active {
+            border-bottom-color: var(--accent);
+            color: var(--accent);
+        }
+       
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+           
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+           
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+           
+            .auth-buttons {
+                margin-top: 1rem;
+            }
+           
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📐</span>
+                    <h1>ГеоКарьер</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-section="home">Главная</a></li>
+                        <li><a href="#" class="nav-link" data-section="vacancies">Вакансии</a></li>
+                        <li><a href="#" class="nav-link" data-section="resumes">Резюме</a></li>
+                        <li><a href="#" class="nav-link" data-section="services">Услуги</a></li>
+                        <li><a href="#" class="nav-link" data-section="equipment">Оборудование</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Вход</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Профессиональная платформа для маркшейдеров</h2>
+                <p>Найдите работу, специалистов, услуги или оборудование в сфере маркшейдерии</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="Поиск вакансий, резюме, услуг, оборудования...">
+                    <button>Найти</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Главная страница -->
+        <section id="home" class="content-section active-section">
+            <h2 class="section-title">Добро пожаловать на ГеоКарьер</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">Платформа для профессионалов в области маркшейдерии, геодезии и горного дела. Здесь вы можете найти работу, специалистов, предложить услуги или купить/продать оборудование.</p>
+           
+            <div class="categories">
+                <div class="category-card">
+                    <div class="category-icon">💼</div>
+                    <h3>Вакансии</h3>
+                    <p>Найдите работу в ведущих горнодобывающих компаниях</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;" data-section="vacancies">Смотреть вакансии</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">👤</div>
+                    <h3>Резюме</h3>
+                    <p>Найдите квалифицированных специалистов для вашей компании</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;" data-section="resumes">Смотреть резюме</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔧</div>
+                    <h3>Услуги</h3>
+                    <p>Предложите или найдите маркшейдерские услуги</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;" data-section="services">Смотреть услуги</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📡</div>
+                    <h3>Оборудование</h3>
+                    <p>Купите или продайте геодезическое оборудование</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;" data-section="equipment">Смотреть оборудование</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Вакансии -->
+        <section id="vacancies" class="content-section hidden">
+            <h2 class="section-title">Вакансии для маркшейдеров</h2>
+           
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="vacancies-list">Все вакансии</button>
+                <button class="tab-btn" data-tab="add-vacancy">Добавить вакансию</button>
+            </div>
+           
+            <div id="vacancies-list" class="tab-content active-section">
+                <div class="items-grid">
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Маркшейдер на горный участок</h3>
+                            <p>Крупная горнодобывающая компания ищет опытного маркшейдера для работы на карьере.</p>
+                            <div class="item-meta">
+                                <span>Москва</span>
+                                <span>от 120 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Старший маркшейдер</h3>
+                            <p>Требуется специалист с опытом работы от 5 лет для руководства маркшейдерской службой.</p>
+                            <div class="item-meta">
+                                <span>Екатеринбург</span>
+                                <span>от 150 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Маркшейдер-геодезист</h3>
+                            <p>Совмещение маркшейдерских и геодезических работ на строительном объекте.</p>
+                            <div class="item-meta">
+                                <span>Красноярск</span>
+                                <span>от 100 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <div id="add-vacancy" class="tab-content hidden">
+                <form id="vacancy-form">
+                    <div class="form-group">
+                        <label for="vacancy-title">Название вакансии</label>
+                        <input type="text" id="vacancy-title" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="vacancy-company">Компания</label>
+                        <input type="text" id="vacancy-company" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="vacancy-location">Местоположение</label>
+                        <input type="text" id="vacancy-location" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="vacancy-salary">Зарплата</label>
+                        <input type="text" id="vacancy-salary" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="vacancy-description">Описание вакансии</label>
+                        <textarea id="vacancy-description" class="form-control" required></textarea>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="vacancy-requirements">Требования</label>
+                        <textarea id="vacancy-requirements" class="form-control" required></textarea>
+                    </div>
+                   
+                    <button type="submit" class="btn btn-primary">Опубликовать вакансию</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Резюме -->
+        <section id="resumes" class="content-section hidden">
+            <h2 class="section-title">Резюме специалистов</h2>
+           
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="resumes-list">Все резюме</button>
+                <button class="tab-btn" data-tab="add-resume">Добавить резюме</button>
+            </div>
+           
+            <div id="resumes-list" class="tab-content active-section">
+                <div class="items-grid">
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Иван Петров</h3>
+                            <p>Опытный маркшейдер с 10-летним стажем работы на горнодобывающих предприятиях.</p>
+                            <div class="item-meta">
+                                <span>Москва</span>
+                                <span>Опыт: 10 лет</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Анна Сидорова</h3>
+                            <p>Маркшейдер-геодезист с опытом работы на строительных и горных объектах.</p>
+                            <div class="item-meta">
+                                <span>Екатеринбург</span>
+                                <span>Опыт: 7 лет</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Сергей Козлов</h3>
+                            <p>Начинающий маркшейдер, ищущий возможность для профессионального роста.</p>
+                            <div class="item-meta">
+                                <span>Новосибирск</span>
+                                <span>Опыт: 2 года</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <div id="add-resume" class="tab-content hidden">
+                <form id="resume-form">
+                    <div class="form-group">
+                        <label for="resume-name">ФИО</label>
+                        <input type="text" id="resume-name" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="resume-location">Местоположение</label>
+                        <input type="text" id="resume-location" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="resume-experience">Опыт работы (лет)</label>
+                        <input type="number" id="resume-experience" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="resume-education">Образование</label>
+                        <textarea id="resume-education" class="form-control" required></textarea>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="resume-skills">Профессиональные навыки</label>
+                        <textarea id="resume-skills" class="form-control" required></textarea>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="resume-experience-details">Опыт работы (подробно)</label>
+                        <textarea id="resume-experience-details" class="form-control" required></textarea>
+                    </div>
+                   
+                    <button type="submit" class="btn btn-primary">Опубликовать резюме</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Услуги -->
+        <section id="services" class="content-section hidden">
+            <h2 class="section-title">Маркшейдерские услуги</h2>
+           
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="services-list">Все услуги</button>
+                <button class="tab-btn" data-tab="search-services">Поиск услуг</button>
+                <button class="tab-btn" data-tab="add-service">Добавить услугу</button>
+            </div>
+           
+            <div id="services-list" class="tab-content active-section">
+                <div class="items-grid">
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Маркшейдерское сопровождение строительства</h3>
+                            <p>Полный комплекс маркшейдерских работ на строительной площадке.</p>
+                            <div class="item-meta">
+                                <span>Москва</span>
+                                <span class="price">от 50 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Исполнительная съемка карьера</h3>
+                            <p>Топографическая съемка и подсчет объемов горной массы.</p>
+                            <div class="item-meta">
+                                <span>Екатеринбург</span>
+                                <span class="price">от 30 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Мониторинг деформаций сооружений</h3>
+                            <p>Регулярные наблюдения за деформациями зданий и сооружений.</p>
+                            <div class="item-meta">
+                                <span>Красноярск</span>
+                                <span class="price">от 25 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <div id="search-services" class="tab-content hidden">
+                <form style="margin-bottom: 2rem;">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Поиск услуг...">
+                        <button>Найти</button>
+                    </div>
+                   
+                    <div style="display: flex; gap: 15px; margin-top: 1rem; flex-wrap: wrap;">
+                        <select class="form-control" style="flex: 1; min-width: 200px;">
+                            <option>Все регионы</option>
+                            <option>Москва</option>
+                            <option>Санкт-Петербург</option>
+                            <option>Екатеринбург</option>
+                            <option>Новосибирск</option>
+                        </select>
+                       
+                        <select class="form-control" style="flex: 1; min-width: 200px;">
+                            <option>Все категории</option>
+                            <option>Съемочные работы</option>
+                            <option>Разбивочные работы</option>
+                            <option>Исполнительная съемка</option>
+                            <option>Мониторинг</option>
+                        </select>
+                    </div>
+                </form>
+               
+                <div class="items-grid">
+                    <!-- Результаты поиска будут здесь -->
+                </div>
+            </div>
+           
+            <div id="add-service" class="tab-content hidden">
+                <form id="service-form">
+                    <div class="form-group">
+                        <label for="service-title">Название услуги</label>
+                        <input type="text" id="service-title" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="service-category">Категория</label>
+                        <select id="service-category" class="form-control" required>
+                            <option value="">Выберите категорию</option>
+                            <option value="survey">Съемочные работы</option>
+                            <option value="layout">Разбивочные работы</option>
+                            <option value="executive">Исполнительная съемка</option>
+                            <option value="monitoring">Мониторинг</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="service-location">Местоположение</label>
+                        <input type="text" id="service-location" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="service-price">Стоимость</label>
+                        <input type="text" id="service-price" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="service-description">Описание услуги</label>
+                        <textarea id="service-description" class="form-control" required></textarea>
+                    </div>
+                   
+                    <button type="submit" class="btn btn-primary">Добавить услугу</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Оборудование -->
+        <section id="equipment" class="content-section hidden">
+            <h2 class="section-title">Геодезическое оборудование</h2>
+           
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="equipment-sale">Продажа</button>
+                <button class="tab-btn" data-tab="equipment-buy">Покупка</button>
+                <button class="tab-btn" data-tab="add-equipment">Добавить объявление</button>
+            </div>
+           
+            <div id="equipment-sale" class="tab-content active-section">
+                <div class="items-grid">
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Тахеометр Leica TS06</h3>
+                            <p>Тахеометр в отличном состоянии, полная комплектация, недавно прошел поверку.</p>
+                            <div class="item-meta">
+                                <span>Москва</span>
+                                <span class="price">450 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Нивелир Sokkia B40</h3>
+                            <p>Точный нивелир с штативом и рейкой, идеальное состояние.</p>
+                            <div class="item-meta">
+                                <span>Екатеринбург</span>
+                                <span class="price">85 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>GPS-приемник Trimble R10</h3>
+                            <p>Профессиональный GNSS-приемник с полной комплектацией.</p>
+                            <div class="item-meta">
+                                <span>Новосибирск</span>
+                                <span class="price">1 200 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <div id="equipment-buy" class="tab-content hidden">
+                <div class="items-grid">
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Ищу тахеометр недорого</h3>
+                            <p>Нужен тахеометр для учебных целей, бюджет ограничен.</p>
+                            <div class="item-meta">
+                                <span>Казань</span>
+                                <span>Бюджет: до 100 000 руб.</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="item-card">
+                        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1581094794325-b8415c04bc72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="item-content">
+                            <h3>Требуется GPS-оборудование</h3>
+                            <p>Ищем GNSS-приемники для оснащения парка геодезического оборудования.</p>
+                            <div class="item-meta">
+                                <span>Пермь</span>
+                                <span>Бюджет: договорной</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <div id="add-equipment" class="tab-content hidden">
+                <form id="equipment-form">
+                    <div class="form-group">
+                        <label>Тип объявления</label>
+                        <div>
+                            <input type="radio" id="sale" name="type" value="sale" checked>
+                            <label for="sale" style="display: inline; margin-right: 15px;">Продажа</label>
+                           
+                            <input type="radio" id="buy" name="type" value="buy">
+                            <label for="buy" style="display: inline;">Покупка</label>
+                        </div>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="equipment-title">Название оборудования</label>
+                        <input type="text" id="equipment-title" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="equipment-category">Категория</label>
+                        <select id="equipment-category" class="form-control" required>
+                            <option value="">Выберите категорию</option>
+                            <option value="tacheometer">Тахеометры</option>
+                            <option value="level">Нивелиры</option>
+                            <option value="gps">GPS/GNSS оборудование</option>
+                            <option value="totalstation">Электронные тахеометры</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="equipment-location">Местоположение</label>
+                        <input type="text" id="equipment-location" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="equipment-price">Цена</label>
+                        <input type="text" id="equipment-price" class="form-control" required>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="equipment-description">Описание</label>
+                        <textarea id="equipment-description" class="form-control" required></textarea>
+                    </div>
+                   
+                    <button type="submit" class="btn btn-primary">Добавить объявление</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ГеоКарьер</h3>
+                    <p>Профессиональная платформа для маркшейдеров, геодезистов и специалистов горного дела.</p>
+                </div>
+               
+                <div class="footer-section">
+                    <h3>Разделы</h3>
+                    <ul>
+                        <li><a href="#">Вакансии</a></li>
+                        <li><a href="#">Резюме</a></li>
+                        <li><a href="#">Услуги</a></li>
+                        <li><a href="#">Оборудование</a></li>
+                    </ul>
+                </div>
+               
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>Email: info@geocarrer.ru</li>
+                        <li>Телефон: +7 (495) 123-45-67</li>
+                        <li>Адрес: Москва, ул. Геодезическая, 15</li>
+                    </ul>
+                </div>
+               
+                <div class="footer-section">
+                    <h3>Мы в соцсетях</h3>
+                    <ul>
+                        <li><a href="#">ВКонтакте</a></li>
+                        <li><a href="#">Telegram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+           
+            <div class="copyright">
+                <p>&copy; 2023 ГеоКарьер. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Навигация по разделам
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetSection = this.getAttribute('data-section');
+               
+                // Скрыть все разделы
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+               
+                // Показать целевой раздел
+                document.getElementById(targetSection).classList.remove('hidden');
+               
+                // Обновить активную ссылку в навигации
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+       
+        // Навигация по вкладкам
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                const parentSection = this.closest('.content-section');
+               
+                // Скрыть все вкладки в текущем разделе
+                parentSection.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.add('hidden');
+                });
+               
+                // Показать выбранную вкладку
+                document.getElementById(tabId).classList.remove('hidden');
+               
+                // Обновить активную кнопку
+                parentSection.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+       
+        // Обработка форм
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Форма отправлена! В реальном приложении данные будут сохранены в базе данных.');
+                this.reset();
+            });
+        });
+       
+        // Кнопки на главной странице для перехода к разделам
+        document.querySelectorAll('.category-card button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetSection = this.getAttribute('data-section');
+               
+                // Скрыть все разделы
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+               
+                // Показать целевой раздел
+                document.getElementById(targetSection).classList.remove('hidden');
+               
+                // Обновить активную ссылку в навигации
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-section') === targetSection) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
